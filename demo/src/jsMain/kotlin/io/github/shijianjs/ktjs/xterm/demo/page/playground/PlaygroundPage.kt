@@ -5,7 +5,7 @@ import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.row
+import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.Readout
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
@@ -113,8 +113,8 @@ internal class PlaygroundPage : DemoPage() {
 
         section.body.append(
             host,
-            row(run, fitButton, clear, blink, blinkLabel),
-            row(labelled(sizeLabel, size.root), labelled(cursorLabel, cursor.root), labelled(selectionLabel, selection.root)),
+            Row.NAME { add(run, fitButton, clear, blink, blinkLabel) },
+            Row.NAME { add(labelled(sizeLabel, size.root), labelled(cursorLabel, cursor.root), labelled(selectionLabel, selection.root)) },
         )
 
         addSheet(HOST_SHEET)
