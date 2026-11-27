@@ -95,15 +95,15 @@ internal class PlaygroundPage : DemoPage() {
         blink.addEventListener(SwitchEvents.checkedChanged, EventHandler { terminal.options.cursorBlink = blink.checked })
 
         val section = SectionBlock.NAME { show() }
-        playgroundTexts.bind(section.heading) { it.terminalHeading }
-        playgroundTexts.bind(section.hint) { it.terminalHint }
-        playgroundTexts.bind(run) { it.runLabel }
-        playgroundTexts.bind(fitButton) { it.fitLabel }
-        playgroundTexts.bind(clear) { it.clearLabel }
-        playgroundTexts.bind(blinkLabel) { it.blinkLabel }
-        playgroundTexts.bind(sizeLabel) { it.sizeLabel }
-        playgroundTexts.bind(cursorLabel) { it.cursorLabel }
-        playgroundTexts.bind(selectionLabel) { it.selectionLabel }
+        playgroundTexts.bind(section.heading) { textContent = it.terminalHeading }
+        playgroundTexts.bind(section.hint) { textContent = it.terminalHint }
+        playgroundTexts.bind(run) { textContent = it.runLabel }
+        playgroundTexts.bind(fitButton) { textContent = it.fitLabel }
+        playgroundTexts.bind(clear) { textContent = it.clearLabel }
+        playgroundTexts.bind(blinkLabel) { textContent = it.blinkLabel }
+        playgroundTexts.bind(sizeLabel) { textContent = it.sizeLabel }
+        playgroundTexts.bind(cursorLabel) { textContent = it.cursorLabel }
+        playgroundTexts.bind(selectionLabel) { textContent = it.selectionLabel }
 
         section.body.append(
             host,
