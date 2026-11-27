@@ -1,18 +1,16 @@
 package io.github.shijianjs.ktjs.xterm.demo.page.playground
 
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.Readout
+import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.css.cssSheet
 import io.github.shijianjs.ktjs.dom.css.dsl.className
 import io.github.shijianjs.ktjs.dom.css.dsl.invoke
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
+import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.vaadin.button.createButton
 import io.github.shijianjs.ktjs.vaadin.switch.SwitchEvents
 import io.github.shijianjs.ktjs.vaadin.switch.createSwitch
@@ -29,10 +27,10 @@ import web.cssom.Padding
 import web.cssom.pct
 import web.cssom.px
 import web.dom.clickEvent
-import web.events.addHandler
 import web.events.EventHandler
 import web.events.EventType
 import web.events.addEventListener
+import web.events.addHandler
 import web.html.HTMLDivElement
 import web.html.HTMLElement
 import web.html.HTMLLabelElement
@@ -45,8 +43,6 @@ import web.html.HtmlTagName
  * demo gives it, not something a component library would decide for the terminal.
  */
 internal class PlaygroundPage : DemoPage() {
-
-    private val binder = Binder(playgroundTexts)
 
     private val terminal: Terminal = Xterm.create(
         options {
@@ -85,8 +81,6 @@ internal class PlaygroundPage : DemoPage() {
     private val cursorLabel = HtmlTagName.label { }
     private val selectionLabel = HtmlTagName.label { }
 
-    private var current: PlaygroundTexts = english
-
     init {
         terminal.loadAddon(fit)
         terminal.open(host)
@@ -101,15 +95,15 @@ internal class PlaygroundPage : DemoPage() {
         blink.addEventListener(SwitchEvents.checkedChanged, EventHandler { terminal.options.cursorBlink = blink.checked })
 
         val section = SectionBlock.NAME { show() }
-        binder.bind(section.heading) { it.terminalHeading }
-        binder.bind(section.hint) { it.terminalHint }
-        binder.bind(run) { it.runLabel }
-        binder.bind(fitButton) { it.fitLabel }
-        binder.bind(clear) { it.clearLabel }
-        binder.bind(blinkLabel) { it.blinkLabel }
-        binder.bind(sizeLabel) { it.sizeLabel }
-        binder.bind(cursorLabel) { it.cursorLabel }
-        binder.bind(selectionLabel) { it.selectionLabel }
+        playgroundTexts.bind(section.heading) { it.terminalHeading }
+        playgroundTexts.bind(section.hint) { it.terminalHint }
+        playgroundTexts.bind(run) { it.runLabel }
+        playgroundTexts.bind(fitButton) { it.fitLabel }
+        playgroundTexts.bind(clear) { it.clearLabel }
+        playgroundTexts.bind(blinkLabel) { it.blinkLabel }
+        playgroundTexts.bind(sizeLabel) { it.sizeLabel }
+        playgroundTexts.bind(cursorLabel) { it.cursorLabel }
+        playgroundTexts.bind(selectionLabel) { it.selectionLabel }
 
         section.body.append(
             host,
@@ -120,6 +114,12 @@ internal class PlaygroundPage : DemoPage() {
         addSheet(HOST_SHEET)
         body.append(section.root)
         report(terminal.cols, terminal.rows)
+        playgroundTexts {
+            val copy = it
+            setTitle(copy.title)
+            setSummary(copy.summary)
+            report(terminal.cols, terminal.rows)
+        }
     }
 
     private fun labelled(label: HTMLLabelElement, readout: HTMLElement): HTMLDivElement {
@@ -137,19 +137,12 @@ internal class PlaygroundPage : DemoPage() {
     }
 
     private fun writeSample() {
-        terminal.write(current.sample, { report(terminal.cols, terminal.rows) })
-    }
-
-    override fun applyTranslation(lang: Lang) {
-        current = playgroundTexts[lang]
-        setTitle(current.title)
-        setSummary(current.summary)
-        binder.apply(lang)
-        report(terminal.cols, terminal.rows)
+        terminal.write(playgroundTexts.current.sample, { report(terminal.cols, terminal.rows) })
     }
 
     companion object : PlaygroundPageDefaultReference() {
         private val english: PlaygroundTexts = PlaygroundTexts(
+            i18nLang = Langs.EN,
             title = "Terminal",
             summary = "A live terminal: type into it, fit it, clear it — all through the wrapper.",
             terminalHeading = "Live terminal",
@@ -167,6 +160,7 @@ internal class PlaygroundPage : DemoPage() {
                 "\u001b[1;34m$\u001b[0m ",
         )
         private val chinese: PlaygroundTexts = PlaygroundTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "终端",
             summary = "一个能用的终端：输入、适配、清屏，全部经过封装层。",
             terminalHeading = "实时终端",
@@ -183,10 +177,7 @@ internal class PlaygroundPage : DemoPage() {
                 "\u001b[33m\u26a0\u001b[0m 3 个警告，0 个错误\r\n" +
                 "\u001b[1;34m$\u001b[0m ",
         )
-        private val playgroundTexts: Translations<PlaygroundTexts> = texts(
-            Langs.EN to english,
-            Langs.ZH_HANS to chinese,
-        )
+        private val playgroundTexts: Translations<PlaygroundTexts> = Translations(english, chinese)
 
         private val HOST: ClassName = ClassName("xterm-host")
 
