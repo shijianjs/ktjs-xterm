@@ -11,9 +11,8 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.dom.i18n.invoke
-import io.github.shijianjs.ktjs.vaadin.button.createButton
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.switch.SwitchEvents
-import io.github.shijianjs.ktjs.vaadin.switch.createSwitch
 import io.github.shijianjs.ktjs.xterm.Terminal
 import io.github.shijianjs.ktjs.xterm.Xterm
 import io.github.shijianjs.ktjs.xterm.addon.FitAddon
@@ -65,10 +64,10 @@ internal class PlaygroundPage : DemoPage() {
 
     private val host: HTMLDivElement = HtmlTagName.div { classList.add(HOST) }
 
-    private val run = createButton { }
-    private val fitButton = createButton { }
-    private val clear = createButton { }
-    private val blink = createSwitch { checked = true }
+    private val run = VaadinTagName.button { }
+    private val fitButton = VaadinTagName.button { }
+    private val clear = VaadinTagName.button { }
+    private val blink = VaadinTagName.switch { checked = true }
 
     /** A switch's own label is a property; this page's words are text nodes the binder can rewrite. */
     private val blinkLabel = HtmlTagName.label { }
