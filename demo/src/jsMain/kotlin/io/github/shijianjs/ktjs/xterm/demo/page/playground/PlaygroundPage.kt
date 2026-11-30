@@ -28,7 +28,7 @@ import web.cssom.px
 import web.dom.clickEvent
 import web.events.EventHandler
 import web.events.EventType
-import web.events.addEventListener
+import web.events.addEventHandler
 import web.events.addHandler
 import web.html.HTMLDivElement
 import web.html.HTMLElement
@@ -91,7 +91,7 @@ internal class PlaygroundPage : DemoPage() {
         run.clickEvent.addHandler { writeSample() }
         fitButton.clickEvent.addHandler { fit.fit(); report(terminal.cols, terminal.rows) }
         clear.clickEvent.addHandler { terminal.clear() }
-        blink.addEventListener(SwitchEvents.checkedChanged, EventHandler { terminal.options.cursorBlink = blink.checked })
+        blink.addEventHandler(SwitchEvents.checkedChanged) { terminal.options.cursorBlink = blink.checked }
 
         val section = SectionBlock.NAME { show() }
         playgroundTexts.bind(section.heading) { textContent = it.terminalHeading }
