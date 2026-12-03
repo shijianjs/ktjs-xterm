@@ -22,9 +22,9 @@ kotlin {
         useEsModules()
 
         compilerOptions {
-            // ES2015 is the first target whose output can express a real class, which custom
-            // elements need. Kotlin/JS accepts es5/es2015 only (es2020 fails).
-            target = "es2015"
+            // ES2020 is the first target whose output can express a real class, which custom
+            // elements need. Kotlin 2.5 accepts es5/ES2020/es2020; es2020 is the newest.
+            target = "es2020"
         }
 
         // The wrapped package is a custom element: it needs a DOM, so the tests run in Chromium
@@ -49,12 +49,12 @@ kotlin {
 
     sourceSets {
         jsMain.dependencies {
-            implementation(npm("@xterm/xterm", upstreamVersion))
-            implementation(npm("@xterm/addon-fit", npmVersions.getValue("@xterm/addon-fit")))
-            implementation(npm("@xterm/addon-search", npmVersions.getValue("@xterm/addon-search")))
-            implementation(npm("@xterm/addon-serialize", npmVersions.getValue("@xterm/addon-serialize")))
-            implementation(npm("@xterm/addon-unicode11", npmVersions.getValue("@xterm/addon-unicode11")))
-            implementation(npm("@xterm/addon-web-links", npmVersions.getValue("@xterm/addon-web-links")))
+            npm("@xterm/xterm", upstreamVersion)
+            npm("@xterm/addon-fit", npmVersions.getValue("@xterm/addon-fit"))
+            npm("@xterm/addon-search", npmVersions.getValue("@xterm/addon-search"))
+            npm("@xterm/addon-serialize", npmVersions.getValue("@xterm/addon-serialize"))
+            npm("@xterm/addon-unicode11", npmVersions.getValue("@xterm/addon-unicode11"))
+            npm("@xterm/addon-web-links", npmVersions.getValue("@xterm/addon-web-links"))
 
             // The public surface exposes kotlin-browser types (`HTMLElement`, `TagName`), so this is
             // `api`: a consumer compiles against them through this module.
