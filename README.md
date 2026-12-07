@@ -1,6 +1,6 @@
 # ktjs-xterm
 
-<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-xterm-logo.png" width="120" alt="ktjs-xterm"></p>
+<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-xterm-logo.svg" width="120" alt="ktjs-xterm"></p>
 
 A Kotlin/JS wrapper for [`@xterm/xterm`](https://www.npmjs.com/package/@xterm/xterm): the terminal, its
 buffers, its events, and five of the addons published alongside it.

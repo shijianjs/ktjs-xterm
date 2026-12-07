@@ -1,6 +1,6 @@
 # ktjs-xterm
 
-<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-xterm-logo.png" width="120" alt="ktjs-xterm"></p>
+<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-xterm-logo.svg" width="120" alt="ktjs-xterm"></p>
 
 [`@xterm/xterm`](https://www.npmjs.com/package/@xterm/xterm) 的 Kotlin/JS 封装：终端本体、它的缓冲区、
 它的事件，以及随上游一起发布的 addon 中的五个。

@@ -41,7 +41,7 @@ public fun main() {
             docsUrl = SiteMenu.DOCS_URL,
             apiUrl = SiteMenu.API_URL,
             sourceUrl = SiteMenu.SOURCE_URL,
-            logoSrc = "img/ktjs-xterm-logo.png",
+            logoSrc = "img/ktjs-xterm-logo.svg",
         ),
     )
 }
