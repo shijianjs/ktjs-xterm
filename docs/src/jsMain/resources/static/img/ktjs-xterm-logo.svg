@@ -1,5 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 1024 1024" version="1.1" id="svg25" xmlns:svg="http://www.w3.org/2000/svg" role="img" aria-label="ktjs-xterm logo">
-  <title>ktjs-xterm logo</title>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="1024"
+   height="1024"
+   viewBox="0 0 1024 1024"
+   version="1.1"
+   id="svg25"
+   sodipodi:docname="ktjs-xterm.png_00002_-20261209-150017.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview25"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="0.7890625"
+     inkscape:cx="512"
+     inkscape:cy="512"
+     inkscape:window-width="1920"
+     inkscape:window-height="1010"
+     inkscape:window-x="1913"
+     inkscape:window-y="-6"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="diagonal-ribbon" />
   <defs
      id="defs10">
     <linearGradient
@@ -43,17 +73,17 @@
          stop-color="#ff4ca5"
          id="stop5"
          offset="0"
-         stop-opacity="1" />
+         style="stop-color:#fbb60d;stop-opacity:1;" />
       <stop
          stop-color="#ff4ca5"
          id="stop25"
-         stop-opacity="1"
+         style="stop-color:#fa5b8a;stop-opacity:1;"
          offset="0.5" />
       <stop
          offset="1"
          stop-color="#f66b70"
          id="stop6"
-         stop-opacity="1" />
+         style="stop-color:#9554de;stop-opacity:1;" />
     </linearGradient>
     <linearGradient
        id="lower-sheet-shading"
@@ -113,12 +143,13 @@
     <path
        fill="url(#lower-sheet-shading)"
        d="M 123.66337,709.32673 343,518 l 273,289 20,19 c 11,11 17,23 18,38 2,25 -24,50 -52,50 H 438 c -29,0 -51,-11 -72,-32 z"
-       id="path15" />
+       id="path15"
+       sodipodi:nodetypes="cccccsscc" />
     <path
        fill="url(#upper-sheet-shading)"
        d="M71 529 492 129C511 111 532 102 555 102H674C695 102 711 111 720 129 730 150 723 170 706 187L130 722C109 743 106 764 117 788 125 803 141 812 160 815H158C93 815 38 758 38 690V609C38 577 49 551 71 529Z"
        id="path14"
-       />
+       style="fill:url(#upper-sheet-shading)" />
   </g>
   <g
      id="terminal-frame">
