@@ -20,6 +20,7 @@ import io.github.shijianjs.ktjs.xterm.listen
 import io.github.shijianjs.ktjs.xterm.options
 import io.github.shijianjs.ktjs.xterm.terminalTheme
 import web.cssom.ClassName
+import web.cssom.monospace
 import web.cssom.Color
 import web.cssom.FontFamily
 import web.cssom.Padding
