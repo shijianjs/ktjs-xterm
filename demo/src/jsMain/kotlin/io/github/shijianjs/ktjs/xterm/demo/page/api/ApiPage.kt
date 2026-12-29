@@ -13,6 +13,8 @@ import io.github.shijianjs.ktjs.dom.i18n.invoke
 import web.cssom.BorderCollapse
 import web.cssom.CSSStyleSheet
 import web.cssom.ClassName
+import web.cssom.collapse
+import web.cssom.left
 import web.cssom.Padding
 import web.cssom.TextAlign
 import web.cssom.integer
