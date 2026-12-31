@@ -92,4 +92,4 @@ terminal.onData.listen { data -> terminal.write(data) }
 ## 许可证
 
 以 [MIT License](LICENSE) 发布。`@xterm/xterm` 与所封装的 addon 同样是 MIT，版权归 The xterm.js authors——
-见[许可证](https://shijianjs.github.io/ktjs-xterm/zh-Hans/guide/licensing)。
+见[许可证](https://shijianjs.github.io/ktjs-xterm/zh-Hans/user-guide/licensing)。

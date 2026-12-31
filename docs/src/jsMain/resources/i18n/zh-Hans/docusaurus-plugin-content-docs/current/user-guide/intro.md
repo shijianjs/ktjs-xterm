@@ -45,9 +45,9 @@ flowchart LR
 
 ## 阅读顺序
 
-1. [快速开始](guide/getting-started.md) — 依赖、构建、第一个终端。
-2. [用法](guide/usage.md) — 选项、事件、缓冲区、addon，以及封装层收窄过的那些形状。
-3. [许可证](guide/licensing.md) — 两部分都在 MIT 之下。
+1. [快速开始](getting-started.md) — 依赖、构建、第一个终端。
+2. [用法](usage.md) — 选项、事件、缓冲区、addon，以及封装层收窄过的那些形状。
+3. [许可证](licensing.md) — 两部分都在 MIT 之下。
 
 [demo](https://shijianjs.github.io/ktjs-xterm/demo/) 是本模块的一个真实使用者，
 [API 文档](https://shijianjs.github.io/ktjs-xterm/api/) 是本模块发布的每个声明的 Dokka 输出。

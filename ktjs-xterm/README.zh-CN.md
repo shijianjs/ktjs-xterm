@@ -8,7 +8,7 @@
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-xterm:25.3.5-kt.1")
+    implementation("io.github.shijianjs:ktjs-xterm:6.0.0-kt.1")
 }
 ```
 

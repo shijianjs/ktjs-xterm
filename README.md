@@ -97,4 +97,4 @@ registrations into a single deployment.
 ## License
 
 Released under the [MIT License](LICENSE). `@xterm/xterm` and the wrapped addons are MIT too, © The
-xterm.js authors — see [Licensing](https://shijianjs.github.io/ktjs-xterm/guide/licensing).
+xterm.js authors — see [Licensing](https://shijianjs.github.io/ktjs-xterm/user-guide/licensing).

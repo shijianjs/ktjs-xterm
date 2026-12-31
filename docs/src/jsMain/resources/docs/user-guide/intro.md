@@ -46,9 +46,9 @@ flowchart LR
 
 ## Reading order
 
-1. [Getting started](guide/getting-started.md) — the dependency, a build, the first terminal.
-2. [Usage](guide/usage.md) — options, events, buffers, addons, and the shapes the wrapper narrows.
-3. [Licensing](guide/licensing.md) — the MIT terms of both halves.
+1. [Getting started](getting-started.md) — the dependency, a build, the first terminal.
+2. [Usage](usage.md) — options, events, buffers, addons, and the shapes the wrapper narrows.
+3. [Licensing](licensing.md) — the MIT terms of both halves.
 
 The [demo](https://shijianjs.github.io/ktjs-xterm/demo/) is a running consumer of this module, and the
 [API reference](https://shijianjs.github.io/ktjs-xterm/api/) is the Dokka output for every declaration
