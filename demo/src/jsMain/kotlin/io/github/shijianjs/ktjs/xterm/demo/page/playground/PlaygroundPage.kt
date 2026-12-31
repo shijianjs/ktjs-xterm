@@ -112,6 +112,7 @@ internal class PlaygroundPage : DemoPage() {
         )
 
         addSheet(HOST_SHEET)
+        addLinkedSheet(XTERM_CSS)
         body.append(section.root)
         report(terminal.cols, terminal.rows)
         playgroundTexts {
@@ -178,6 +179,8 @@ internal class PlaygroundPage : DemoPage() {
                 "\u001b[1;34m$\u001b[0m ",
         )
         private val playgroundTexts: Translations<PlaygroundTexts> = Translations(english, chinese)
+
+        private const val XTERM_CSS = "xterm.css"
 
         private val HOST: ClassName = ClassName("xterm-host")
 

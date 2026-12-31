@@ -37,6 +37,27 @@ val copyLumoStyles = tasks.register<Copy>("copyLumoStyles") {
     }
 }
 
+// xterm ships its styles as a separate stylesheet: `index.html` links it, and the playground page
+// re-hosts it inside the page's shadow tree, where document styles never reach. Without it the
+// terminal still mounts, but the helper textarea and the screen layers stay unstyled.
+val xtermStyles = providers.provider {
+    listOf(
+        rootProject.layout.buildDirectory.dir("js/packages/${rootProject.name}-${project.name}/node_modules/@xterm/xterm/css"),
+        rootProject.layout.buildDirectory.dir("js/node_modules/@xterm/xterm/css"),
+    ).map { it.get().asFile }
+        .firstOrNull { it.resolve("xterm.css").isFile }
+        ?: error("xterm.css was not found under build/js — run :kotlinNpmInstall first")
+}
+
+val copyXtermStyles = tasks.register<Copy>("copyXtermStyles") {
+    description = "Copies xterm's stylesheet into the demo resources."
+    dependsOn(":kotlinNpmInstall")
+    from(xtermStyles) {
+        include("xterm.css")
+    }
+    into(layout.buildDirectory.dir("generated/xterm"))
+}
+
 // The brand image lives with the site's static files and is copied in here, so the demo and the
 // documentation cannot drift apart. `srcDir(task)` only contributes the directory, not the
 // dependency, hence the explicit wiring below.
@@ -89,6 +110,7 @@ kotlin {
         jsMain {
             resources.srcDir(brandAssets)
             resources.srcDir(copyLumoStyles)
+            resources.srcDir(copyXtermStyles)
         }
         jsMain.dependencies {
             implementation(libs.kotlin.browser)
@@ -121,7 +143,7 @@ kotlin {
 // `srcDir(task)` contributes the directory but not the task dependency; resource processing is what
 // reads that directory, so the edge belongs there.
 tasks.named("jsProcessResources") {
-    dependsOn(brandAssets, copyLumoStyles)
+    dependsOn(brandAssets, copyLumoStyles, copyXtermStyles)
 }
 
 // ---------------------------------------------------------------------------------------------

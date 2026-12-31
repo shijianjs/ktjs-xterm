@@ -60,6 +60,21 @@ class DemoPageTest {
     }
 
     @RetryingTest(maxAttempts = 2)
+    fun `xterm stylesheet is re-hosted in the page shadow tree`(page: Page) {
+        openPage(page)
+        openRoute(page, "playground")
+
+        val helperHidden = page.locator("#demo xterm-playground-page .xterm .xterm-helper-textarea").first().evaluate(
+            """(el) => new Promise((resolve) => {
+                const check = () => getComputedStyle(el).opacity === '0' ? resolve(true) : requestAnimationFrame(check);
+                check();
+                setTimeout(() => resolve(false), 5000);
+            })""",
+        ) as Boolean
+        assertTrue(helperHidden, "the helper textarea is hidden once xterm.css applies")
+    }
+
+    @RetryingTest(maxAttempts = 2)
     fun `the mapping table and the conventions list render`(page: Page) {
         openPage(page)
         openRoute(page, "api")
