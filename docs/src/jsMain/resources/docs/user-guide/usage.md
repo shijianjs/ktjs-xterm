@@ -68,7 +68,10 @@ theme in place changes nothing.
 function type, so the wrapper's `listen` extension is a plain call:
 
 ```kotlin
-val subscription = terminal.onData.listen { data -> terminal.write(data) }
+val subscription = terminal.onData.listen { data -> terminal.write(data.replace("
+", "
+").replace("", "
+")) }
 subscription.dispose()
 ```
 

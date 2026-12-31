@@ -20,7 +20,10 @@ val terminal = Xterm.create(
 
 terminal.open(container)                       // 一个已有尺寸的 HTMLElement
 terminal.write("\u001b[32mhello\u001b[0m\r\n")
-terminal.onData.listen { data -> terminal.write(data) }
+terminal.onData.listen { data -> terminal.write(data.replace("
+", "
+").replace("", "
+")) }
 ```
 
 ## 模块内容

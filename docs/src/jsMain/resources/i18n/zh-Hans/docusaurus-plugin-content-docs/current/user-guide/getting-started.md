@@ -97,7 +97,10 @@ val terminal = Xterm.create(
 
 terminal.open(container)          // 容器必须已挂到文档上、且已有高度
 terminal.write("\u001b[1;32mready\u001b[0m\r\n")
-terminal.onData.listen { data -> terminal.write(data) }
+terminal.onData.listen { data -> terminal.write(data.replace("
+", "
+").replace("", "
+")) }
 ```
 
 `open` 会测量元素，所以先给容器尺寸；布局变化后再调 `FitAddon().fit()` 按当前尺寸重算。

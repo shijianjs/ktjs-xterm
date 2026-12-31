@@ -1,8 +1,7 @@
 # ktjs-xterm
 
-[`@xterm/xterm`](https://www.npmjs.com/package/@xterm/xterm) 的 Kotlin/JS wrapper。它同时是
-[`ktjs-xterm`](../README.zh-CN.md) 的示例模块：一个 npm 包、一个 Gradle 模块、一个 Kotlin 包。
-派生项目加第二个包时，照着它复制即可。
+[`@xterm/xterm`](https://www.npmjs.com/package/@xterm/xterm) 6.0.0 以及随上游发布的五个 addon
+（`fit`、`search`、`serialize`、`unicode11`、`web-links`）的 Kotlin/JS 封装。
 
 ## 安装
 
@@ -15,15 +14,28 @@ dependencies {
 ## 用法
 
 ```kotlin
-import io.github.shijianjs.ktjs.xterm.core.createButton
+import io.github.shijianjs.ktjs.xterm.Xterm
+import io.github.shijianjs.ktjs.xterm.listen
+import io.github.shijianjs.ktjs.xterm.options
+import io.github.shijianjs.ktjs.xterm.terminalTheme
 
-val button = createButton("Save") { disabled = true }
-button.onclick = { /* ... */ }
-document.body.append(button)
+val terminal = Xterm.create(
+    options {
+        cols = 80
+        rows = 24
+        fontSize = 14.0
+        convertEol = true
+        theme = terminalTheme { background = "#0d1117"; foreground = "#e6edf3" }
+    },
+)
+terminal.open(host) // 一个已有尺寸的 HTMLElement
+terminal.write("\u001b[32mready\u001b[0m\r\n")
+terminal.onData.listen { data -> terminal.write(data.replace("\r\n", "\n").replace("\r", "\n")) }
 ```
 
-`createButton` 会 import 上游模块，而这个 import 就是注册 `<vaadin-button>` 的动作。需要构造函数本身
-（例如用 `constructor()` 而不是工厂）时用 `registerButton()`。
+事件是函数类型，`listen` 扩展返回 `IDisposable`；选项对象用 `options { … }` 构造，addon（`addon.FitAddon`、
+`addon.SearchAddon`、`addon.SerializeAddon`、`addon.Unicode11Addon`、`addon.WebLinksAddon`）通过
+`loadAddon` 装载。
 
 ## 构建与测试
 

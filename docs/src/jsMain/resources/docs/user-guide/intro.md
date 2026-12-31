@@ -21,7 +21,10 @@ val terminal = Xterm.create(
 
 terminal.open(container)                       // a sized HTMLElement
 terminal.write("\u001b[32mhello\u001b[0m\r\n")
-terminal.onData.listen { data -> terminal.write(data) }
+terminal.onData.listen { data -> terminal.write(data.replace("
+", "
+").replace("", "
+")) }
 ```
 
 ## What the module contains

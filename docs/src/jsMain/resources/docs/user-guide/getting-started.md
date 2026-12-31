@@ -103,7 +103,10 @@ val terminal = Xterm.create(
 
 terminal.open(container)          // must already be attached and have a height
 terminal.write("\u001b[1;32mready\u001b[0m\r\n")
-terminal.onData.listen { data -> terminal.write(data) }
+terminal.onData.listen { data -> terminal.write(data.replace("
+", "
+").replace("", "
+")) }
 ```
 
 `open` measures the element, so give the container a size first; `FitAddon().fit()` after a layout change

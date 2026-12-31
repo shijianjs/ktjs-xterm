@@ -15,7 +15,10 @@
 val terminal = Xterm.create(options { cols = 80; rows = 24; convertEol = true })
 terminal.open(host)
 terminal.write("\u001b[32mready\u001b[0m\r\n")
-terminal.onData.listen { data -> terminal.write(data) }
+terminal.onData.listen { data -> terminal.write(data.replace("
+", "
+").replace("", "
+")) }
 ```
 
 ## 模块

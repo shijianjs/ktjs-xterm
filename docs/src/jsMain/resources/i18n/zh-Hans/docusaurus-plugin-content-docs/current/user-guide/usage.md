@@ -65,7 +65,10 @@ terminal.options.theme = terminalTheme { background = "#000000" }
 于是封装层的 `listen` 扩展就是一次普通调用：
 
 ```kotlin
-val subscription = terminal.onData.listen { data -> terminal.write(data) }
+val subscription = terminal.onData.listen { data -> terminal.write(data.replace("
+", "
+").replace("", "
+")) }
 subscription.dispose()
 ```
 
