@@ -60,6 +60,24 @@ class DemoPageTest {
     }
 
     @RetryingTest(maxAttempts = 2)
+    fun `typing Enter moves the cursor to the next line`(page: Page) {
+        openPage(page)
+        openRoute(page, "playground")
+
+        page.locator("#demo xterm-playground-page .xterm").first().click()
+        page.keyboard().type("hello")
+        page.keyboard().press("Enter")
+        page.keyboard().type("world")
+        awaitText(page, "#demo xterm-playground-page .xterm-rows", "world")
+
+        val firstLine = page.locator("#demo xterm-playground-page .xterm-rows > div").nth(0).textContent()
+        val secondLine = page.locator("#demo xterm-playground-page .xterm-rows > div").nth(1).textContent()
+        assertTrue(firstLine.contains("hello"), "first line: $firstLine")
+        assertTrue(!firstLine.contains("world"), "Enter breaks the line: $firstLine")
+        assertTrue(secondLine.contains("world"), "second line: $secondLine")
+    }
+
+    @RetryingTest(maxAttempts = 2)
     fun `xterm stylesheet is re-hosted in the page shadow tree`(page: Page) {
         openPage(page)
         openRoute(page, "playground")

@@ -84,8 +84,11 @@ internal class PlaygroundPage : DemoPage() {
     init {
         terminal.loadAddon(fit)
         terminal.open(host)
-        // Echo what the user types, so this is a terminal rather than a picture of one.
-        terminal.onData.listen { data -> terminal.write(data) }
+        // Echo what the user types, so this is a terminal rather than a picture of one. Enter arrives as
+        // a bare `\r`; with `convertEol` a `\n` becomes CRLF, so normalise CR/CRLF to LF before writing.
+        terminal.onData.listen { data ->
+            terminal.write(data.replace("\r\n", "\n").replace("\r", "\n"))
+        }
         terminal.onResize.listen { event -> report(event.cols, event.rows) }
         terminal.onSelectionChange.listen { report(terminal.cols, terminal.rows) }
 
