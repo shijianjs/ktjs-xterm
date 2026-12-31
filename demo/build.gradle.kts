@@ -46,7 +46,7 @@ val xtermStyles = providers.provider {
         rootProject.layout.buildDirectory.dir("js/node_modules/@xterm/xterm/css"),
     ).map { it.get().asFile }
         .firstOrNull { it.resolve("xterm.css").isFile }
-        ?: error("xterm.css was not found under build/js — run :kotlinNpmInstall first")
+        ?: rootProject.layout.buildDirectory.dir("js/node_modules/@xterm/xterm/css").get().asFile
 }
 
 val copyXtermStyles = tasks.register<Copy>("copyXtermStyles") {
@@ -56,6 +56,11 @@ val copyXtermStyles = tasks.register<Copy>("copyXtermStyles") {
         include("xterm.css")
     }
     into(layout.buildDirectory.dir("generated/xterm"))
+    doFirst {
+        check(xtermStyles.get().resolve("xterm.css").isFile) {
+            "xterm.css was not found under build/js — the npm install did not bring in @xterm/xterm"
+        }
+    }
 }
 
 // The brand image lives with the site's static files and is copied in here, so the demo and the
